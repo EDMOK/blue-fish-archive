@@ -119,7 +119,7 @@
          这里提前声明，避免在慢网络上白屏等 CSS。 -->
     <link rel="preload" href="art/v1/ocean-paper-background.webp" as="image" type="image/webp" fetchpriority="high" />
     <link rel="preload" href="assets/deepseek_whale.webp" as="image" type="image/webp" />
-    <link rel="stylesheet" href="styles.css?v=20261114a" />
+    <link rel="stylesheet" href="styles.css?v=20261202a" />
     <link rel="stylesheet" href="assets/hero-art.css?v=20261103b" />
     <!-- manifest 由 defer 脚本按需加载，避免 fetch preload 在不同浏览器中因 credentials mode 不一致而重复请求。 -->
     <link rel="stylesheet" href="assets/navigation.css?v=20261105a" />
@@ -497,6 +497,44 @@
           </div>
           <span class="wall-squiggle" aria-hidden="true"></span>
         </div>
+        <div class="pack-banner" id="pack-banner-gemini" data-reveal>
+          <div class="pack-banner-main">
+            <div class="pack-thumbs" aria-hidden="true">
+              <img src="previews/gemini-maoer-01-hai.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+              <img src="previews/gemini-maoer-19-jiangzhi.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+              <img src="previews/gemini-maoer-41-tietie.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+            </div>
+            <div class="pack-info">
+              <div class="pack-meta-row">
+                <span class="pack-badge">✦ 像素合集</span>
+                <span class="pack-stats">42 张原图 · 512×512 PNG · 约 17.4 MB</span>
+              </div>
+              <strong class="pack-title">Gemini 像素猫耳表情包</strong>
+              <p class="pack-desc">含日常情绪与 12 张 AI 养鱼梗，透明底无水印，压缩包内已整理中文命名。</p>
+            </div>
+          </div>
+          <div class="pack-actions">
+            <button
+              class="pack-filter-btn"
+              id="pack-filter-gemini"
+              type="button"
+              data-pack-filter="gemini-maoer"
+              aria-pressed="false"
+            >
+              只看这套
+            </button>
+            <a
+              class="pack-download-btn"
+              href="packs/gemini-maoer-pixel-stickers.zip"
+              download="Gemini像素猫耳表情包-42张.zip"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+              </svg>
+              <span>一键下载 ZIP</span>
+            </a>
+          </div>
+        </div>
         <div class="tag-filter category-filter" id="category-filter" hidden>
           <span class="tag-filter-label" aria-hidden="true">分类</span>
           <div class="tag-filter-list" id="category-filter-list" role="group" aria-label="按分类筛选表情"></div>
@@ -580,6 +618,19 @@
           <a class="action-button action-secondary" id="download-button" href="" download>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span>下载原图</span>
           </a>
+          <a
+            class="action-button action-pack"
+            id="pack-download-button"
+            href="packs/gemini-maoer-pixel-stickers.zip"
+            download="Gemini像素猫耳表情包-42张.zip"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+              <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
+            </svg>
+            <span id="pack-download-label">下载整套（42 张 ZIP）</span>
+          </a>
         </div>
         <p class="action-status" id="action-status" role="status"></p>
       </div>
@@ -628,7 +679,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=20261114a" defer></script>
+    <script src="app.js?v=20261202a" defer></script>
     <script src="qr-modal.js?v=20261103a" defer></script>
   </body>
 </html>

@@ -502,6 +502,7 @@ def gallery_text(manifest: list[dict[str, object]]) -> str:
         '      <p class="links"><a href="/">返回首页</a> · '
         '<a href="/characters">角色立绘</a> · '
         '<a href="/manual">万事屋</a> · '
+        '<a href="packs/gemini-maoer-pixel-stickers.zip" download="Gemini像素猫耳表情包-42张.zip">打包下载 Gemini 表情包</a> · '
         '<a href="https://game.fisharchive.cc/" target="_blank" rel="noreferrer">白饭大冲刺</a> · '
         '<a href="/about#api">开放数据</a> · '
         '<a href="stickers/index.json">JSON 数据</a> · '

@@ -13,6 +13,9 @@ const lightboxPosition = document.querySelector('#lightbox-position');
 const copyLabel = document.querySelector('#copy-label');
 const copyButton = document.querySelector('#copy-button');
 const downloadButton = document.querySelector('#download-button');
+const packDownloadButton = document.querySelector('#pack-download-button');
+const packDownloadLabel = document.querySelector('#pack-download-label');
+const packFilterButtons = [...document.querySelectorAll('[data-pack-filter]')];
 const actionStatus = document.querySelector('#action-status');
 const mascot = document.querySelector('#mascot');
 const mascotBubble = document.querySelector('#mascot-bubble');
@@ -31,6 +34,22 @@ const heroRandom = document.querySelector('#hero-random');
 const isAnimatedSticker = (sticker) => /\.(gif|apng)$/i.test(sticker.original);
 // 分类只区分动图/静图,按原图扩展名判断,与卡片角标保持同一口径
 const stickerCategory = (sticker) => (isAnimatedSticker(sticker) ? 'animated' : 'static');
+
+const STICKER_PACKS = [
+  {
+    id: 'gemini-maoer',
+    prefix: 'gemini-maoer-',
+    name: 'Gemini 像素猫耳表情包',
+    href: 'packs/gemini-maoer-pixel-stickers.zip',
+    download: 'Gemini像素猫耳表情包-42张.zip',
+    count: 42,
+  },
+];
+
+const stickerPack = (sticker) => {
+  const filename = (sticker && sticker.filename) || '';
+  return STICKER_PACKS.find((pack) => filename.startsWith(pack.prefix)) || null;
+};
 
 // 防御坏数据:tags 不是有效字符串数组时忽略,避免整面墙出错
 const stickerTags = (sticker) =>
@@ -51,6 +70,7 @@ let lightboxList = [];
 let stickerCards = [];
 let categoryButtons = [];
 let tagButtons = [];
+let activePack = '';
 let activeCategory = '';
 let activeTag = '';
 let activeIndex = -1;
@@ -223,7 +243,7 @@ function renderStickers(stickers) {
 
   renderCategoryFilter();
   renderTagFilter();
-  if (activeCategory || activeTag) {
+  if (activePack || activeCategory || activeTag) {
     applyFilters();
   } else if (stickerCount) {
     animateStickerCount(uniqueStickers.length);
@@ -247,6 +267,7 @@ function renderHeroTags(counts) {
     button.textContent = tag;
     button.setAttribute('aria-label', `筛选标签 ${tag}，${count} 张`);
     button.addEventListener('click', () => {
+      if (activePack) setActivePack('');
       setActiveTag(tag);
       const wall = document.querySelector('#wall');
       if (!wall) return;
@@ -260,15 +281,24 @@ function renderHeroTags(counts) {
   heroTags.hidden = false;
 }
 
+function packScopeStickers() {
+  if (!activePack) return stickerList;
+  return stickerList.filter((sticker) => {
+    const pack = stickerPack(sticker);
+    return pack && pack.id === activePack;
+  });
+}
+
 // 分类是固定两项的格式维度:动图与否,数量为 0 的项不显示空入口
 function renderCategoryFilter() {
   if (!categoryFilter || !categoryFilterList) return;
+  const scope = packScopeStickers();
   const counts = { animated: 0, static: 0 };
-  stickerList.forEach((sticker) => {
+  scope.forEach((sticker) => {
     counts[stickerCategory(sticker)] += 1;
   });
 
-  if (!stickerList.length) {
+  if (!scope.length) {
     activeCategory = '';
     categoryFilter.hidden = true;
     categoryFilterList.replaceChildren();
@@ -280,7 +310,7 @@ function renderCategoryFilter() {
   const fragment = document.createDocumentFragment();
   categoryButtons = [];
   addChip(
-    fragment, categoryButtons, 'category', '', '全部', stickerList.length, setActiveCategory,
+    fragment, categoryButtons, 'category', '', '全部', scope.length, setActiveCategory,
   );
   if (counts.animated) {
     addChip(
@@ -310,13 +340,13 @@ function tagCountsFor(stickers) {
 
 function renderTagFilter() {
   if (!tagFilter || !tagFilterList) return;
-  // hero 的热门标签始终按全站统计,不受分类影响
+  // hero 的热门标签始终按全站统计,不受分类或合集筛选影响
   const globalCounts = tagCountsFor(stickerList);
+  const packScoped = packScopeStickers();
   const scope = activeCategory
-    ? stickerList.filter((sticker) => stickerCategory(sticker) === activeCategory)
-    : stickerList;
-  // 标签数字跟着分类联动:选「动图」后只统计动图里的标签,
-  // 否则会出现「卖萌 94」点进去只剩 3 张的错觉
+    ? packScoped.filter((sticker) => stickerCategory(sticker) === activeCategory)
+    : packScoped;
+  // 标签数字跟着合集和分类联动:选「动图」或某套合集后只统计当前范围里的标签
   const counts = tagCountsFor(scope);
 
   if (!globalCounts.size) {
@@ -383,6 +413,23 @@ function syncTagFilterState() {
   syncChipState(tagButtons, 'tag', activeTag);
 }
 
+function syncPackFilterState() {
+  packFilterButtons.forEach((button) => {
+    const isActive = Boolean(activePack) && button.dataset.packFilter === activePack;
+    button.classList.toggle('is-active', isActive);
+    button.setAttribute('aria-pressed', String(isActive));
+    button.textContent = isActive ? '显示全部' : '只看这套';
+  });
+}
+
+function setActivePack(packId) {
+  activePack = typeof packId === 'string' ? packId : '';
+  syncPackFilterState();
+  renderCategoryFilter();
+  renderTagFilter();
+  applyFilters();
+}
+
 function setActiveCategory(category) {
   activeCategory = typeof category === 'string' ? category : '';
   syncChipState(categoryButtons, 'category', activeCategory);
@@ -397,23 +444,25 @@ function setActiveTag(tag) {
   applyFilters();
 }
 
-// 分类和标签各占一个维度,同时选中时取交集
+// 合集、分类和标签各占一个维度,同时选中时取交集
 function applyFilters() {
   const total = stickerList.length;
   let visible = 0;
   lightboxList = [];
   stickerCards.forEach((card, index) => {
     const sticker = stickerList[index];
+    const pack = stickerPack(sticker);
+    const matchesPack = !activePack || (pack && pack.id === activePack);
     const matchesCategory = !activeCategory || stickerCategory(sticker) === activeCategory;
     const matchesTag = !activeTag || stickerTags(sticker).includes(activeTag);
-    const matches = matchesCategory && matchesTag;
+    const matches = matchesPack && matchesCategory && matchesTag;
     card.hidden = !matches;
     if (matches) {
       visible += 1;
       lightboxList.push(sticker);
     }
   });
-  const hasFilters = Boolean(activeCategory || activeTag);
+  const hasFilters = Boolean(activePack || activeCategory || activeTag);
   if (filterEmpty) filterEmpty.hidden = !(hasFilters && visible === 0);
   if (stickerCount) {
     stickerCount.textContent = hasFilters ? `${visible} / ${total} 枚` : `已收录 ${total} 枚`;
@@ -501,6 +550,19 @@ function showSticker(index) {
   }
   downloadButton.href = sticker.original;
   downloadButton.download = sticker.filename || 'sticker';
+  if (packDownloadButton) {
+    const pack = stickerPack(sticker);
+    if (pack) {
+      packDownloadButton.href = pack.href;
+      packDownloadButton.download = pack.download;
+      if (packDownloadLabel) {
+        packDownloadLabel.textContent = `下载整套 ${pack.name}（${pack.count} 张 ZIP）`;
+      }
+      packDownloadButton.hidden = false;
+    } else {
+      packDownloadButton.hidden = true;
+    }
+  }
   lightboxMediaShell.classList.toggle('is-animated', animated);
   lightboxMediaShell.classList.toggle('is-self-made', Boolean(sticker.selfMade));
   updateLightboxMeta(sticker, index);
@@ -1016,6 +1078,12 @@ async function reloadStickers() {
 }
 
 if (wallRetry) wallRetry.addEventListener('click', reloadStickers);
+packFilterButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    const packId = button.dataset.packFilter || '';
+    setActivePack(activePack === packId ? '' : packId);
+  });
+});
 
 initMascot();
 initNavScroll();

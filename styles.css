@@ -6849,3 +6849,304 @@ button:focus-visible, a:focus-visible, .sticker-card:focus-visible, .source-card
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ---------- 表情墙顶部：成套表情打包下载横幅 ---------- */
+
+.pack-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin: 0 0 20px;
+  padding: 16px 20px;
+  background:
+    radial-gradient(120% 150% at 0% 0%, rgba(139, 124, 246, 0.16), transparent 52%),
+    linear-gradient(135deg, #f5f2ff 0%, #eff5ff 56%, var(--white) 100%);
+  border: 2px solid rgba(114, 98, 204, 0.24);
+  border-radius: 20px;
+  box-shadow: 5px 6px 0 rgba(32, 45, 82, 0.12), 0 14px 28px rgba(79, 70, 229, 0.08);
+}
+
+.pack-banner-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  flex: 1;
+}
+
+.pack-thumbs {
+  display: flex;
+  align-items: center;
+  flex: none;
+  padding: 2px 4px;
+}
+
+.pack-thumbs img {
+  position: relative;
+  display: block;
+  width: 52px;
+  height: 52px;
+  padding: 3px;
+  object-fit: contain;
+  background: var(--white);
+  border: 2px solid var(--white);
+  border-radius: 13px;
+  box-shadow: 2px 3px 0 rgba(32, 45, 82, 0.14);
+  transition: transform 260ms var(--ease);
+}
+
+.pack-thumbs img:nth-child(1) {
+  z-index: 1;
+  transform: rotate(-5deg);
+}
+
+.pack-thumbs img:nth-child(2) {
+  z-index: 2;
+  margin-left: -10px;
+  transform: translateY(-2px) rotate(2deg);
+}
+
+.pack-thumbs img:nth-child(3) {
+  z-index: 3;
+  margin-left: -10px;
+  transform: rotate(6deg);
+}
+
+.pack-banner:hover .pack-thumbs img:nth-child(1) {
+  transform: rotate(-8deg) translateY(-2px);
+}
+
+.pack-banner:hover .pack-thumbs img:nth-child(2) {
+  transform: translateY(-4px) rotate(0deg);
+}
+
+.pack-banner:hover .pack-thumbs img:nth-child(3) {
+  transform: rotate(9deg) translateY(-2px);
+}
+
+.pack-info {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.pack-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.pack-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  color: #4f46e5;
+  background: rgba(99, 102, 241, 0.13);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.pack-stats {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.pack-title {
+  color: var(--deep);
+  font-family: var(--round);
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.pack-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.pack-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.pack-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  color: #4338ca;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid rgba(99, 102, 241, 0.28);
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms var(--ease);
+}
+
+.pack-filter-btn:hover {
+  background: #eef0ff;
+  border-color: rgba(79, 70, 229, 0.45);
+  transform: translateY(-1px);
+}
+
+.pack-filter-btn.is-active {
+  color: var(--white);
+  background: #4338ca;
+  border-color: #4338ca;
+}
+
+.pack-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  color: var(--white);
+  background: linear-gradient(135deg, #6366f1 0%, #7c5ce6 58%, #4f46e5 100%);
+  border: 1px solid rgba(55, 48, 163, 0.35);
+  border-radius: 999px;
+  box-shadow: 3px 4px 0 rgba(49, 46, 129, 0.22), 0 8px 18px rgba(99, 102, 241, 0.24);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), filter 200ms ease;
+}
+
+.pack-download-btn svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pack-download-btn:hover {
+  filter: brightness(1.04);
+  box-shadow: 2px 3px 0 rgba(49, 46, 129, 0.26), 0 10px 22px rgba(99, 102, 241, 0.3);
+  transform: translateY(-1px);
+}
+
+.pack-download-btn:active {
+  box-shadow: 1px 1px 0 rgba(49, 46, 129, 0.22);
+  transform: translateY(1px);
+}
+
+.pack-filter-btn:focus-visible,
+.pack-download-btn:focus-visible {
+  outline: 3px solid #6366f1;
+  outline-offset: 3px;
+}
+
+/* 灯箱内成套表情包联动下载按钮 */
+.action-pack {
+  grid-column: 1 / -1;
+  min-height: 42px;
+  color: #4338ca;
+  background: linear-gradient(135deg, #f4f1ff, #eef3ff);
+  border-color: rgba(99, 102, 241, 0.3);
+  font-size: 14px;
+}
+
+.action-pack:hover {
+  background: linear-gradient(135deg, #ebe5ff, #e4ecff);
+  border-color: rgba(79, 70, 229, 0.45);
+}
+
+.action-pack[hidden] {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .pack-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 15px 16px;
+  }
+
+  .pack-actions {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  .pack-banner {
+    margin-bottom: 16px;
+    padding: 13px 14px;
+    border-radius: 16px;
+  }
+
+  .pack-banner-main {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .pack-thumbs {
+    padding: 2px 0;
+  }
+
+  .pack-thumbs img {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+  }
+
+  .pack-thumbs img:nth-child(2),
+  .pack-thumbs img:nth-child(3) {
+    margin-left: -13px;
+  }
+
+  .pack-title {
+    font-size: 15.5px;
+  }
+
+  .pack-desc {
+    font-size: 12.5px;
+  }
+
+  .pack-actions {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 8px;
+  }
+
+  .pack-filter-btn,
+  .pack-download-btn {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .action-pack {
+    min-height: 40px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pack-thumbs img,
+  .pack-filter-btn,
+  .pack-download-btn {
+    transition: none;
+  }
+
+  .pack-banner:hover .pack-thumbs img {
+    transform: none;
+  }
+}

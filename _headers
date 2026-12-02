@@ -83,3 +83,8 @@
 
 /memes/*
   Cache-Control: public, max-age=604800, s-maxage=2592000, stale-while-revalidate=604800
+
+# 合集打包压缩包：触发直接下载，允许边缘缓存一周。
+/packs/*
+  Cache-Control: public, max-age=604800, s-maxage=2592000, stale-while-revalidate=604800
+  Content-Disposition: attachment
